@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Календарное измерение
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: dim_geography
+    description: География (федеральный округ -> регион -> город)
+    columns:
+      - name: geography_key
+        data_tests: [unique, not_null]
+  - name: dim_customer
+    description: Клиенты
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: geography_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_geography'), field: geography_key}}
+  - name: dim_category
+    description: Каталог (категория -> подкатегория)
+    columns:
+      - name: category_key
+        data_tests: [unique, not_null]
+  - name: dim_product
+    description: Товары
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+      - name: category_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_category'), field: category_key}}
+  - name: dim_warehouse
+    columns:
+      - name: warehouse_key
+        data_tests: [unique, not_null]
+  - name: dim_courier
+    columns:
+      - name: courier_key
+        data_tests: [unique, not_null]
+  - name: dim_order_profile
+    description: Junk-измерение атрибутов заказа
+    columns:
+      - name: order_profile_key
+        data_tests: [unique, not_null]
+
+  - name: fact_sales
+    description: Продажи, зерно — позиция заказа
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: date_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: customer_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_key}}
+      - name: product_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: geography_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_geography'), field: geography_key}}
+      - name: warehouse_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_warehouse'), field: warehouse_key}}
+      - name: order_profile_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_order_profile'), field: order_profile_key}}
+      - name: net_amount
+        data_tests: [not_null]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Создан', 'Оплачен', 'В доставке', 'Доставлен', 'Отменён', 'Возвращён']
+
+  - name: fact_orders
+    description: Заказы (накопительный снимок), зерно — заказ
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: courier_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_courier'), field: courier_key}}
+      - name: order_profile_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_order_profile'), field: order_profile_key}}
+      - name: customer_rating
+        data_tests:
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4, 5]}
+              config: {where: "customer_rating is not null"}

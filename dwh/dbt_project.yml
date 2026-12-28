@@ -1,0 +1,26 @@
+name: shop_dwh
+version: "1.0.0"
+config-version: 2
+profile: shop_dwh
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # отчётная дата: конец периода, за который сгенерированы данные
+  report_date: "2026-06-30"
+
+models:
+  shop_dwh:
+    staging:
+      +schema: stg
+      +materialized: table
+    core:
+      +schema: dwh
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table

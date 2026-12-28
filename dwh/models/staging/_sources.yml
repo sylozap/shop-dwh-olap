@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: shop
+    description: OLTP-база интернет-магазина (PostgreSQL), подключённая к ClickHouse движком PostgreSQL
+    schema: src_shop
+    tables:
+      - name: regions
+      - name: cities
+      - name: customers
+      - name: categories
+      - name: brands
+      - name: products
+      - name: warehouses
+      - name: delivery_companies
+      - name: couriers
+      - name: promo_codes
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: deliveries
+      - name: returns

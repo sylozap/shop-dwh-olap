@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+
+/dwh/.user.yml
+/dwh/dbt_packages/
+/dwh/logs/
+/dwh/target/
+
+.DS_Store

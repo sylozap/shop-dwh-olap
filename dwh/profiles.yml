@@ -1,0 +1,16 @@
+shop_dwh:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      driver: http
+      host: "{{ env_var('CH_HOST', 'localhost') }}"
+      port: "{{ env_var('CH_PORT', '18123') | int }}"
+      user: dwh
+      password: dwh
+      schema: dwh
+      threads: 4
+      connect_timeout: 30
+      send_receive_timeout: 600
+      custom_settings:
+        join_use_nulls: 1
